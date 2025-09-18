@@ -1,0 +1,24 @@
+<%- include('../partials/header') %>
+<div class="flex-between">
+  <h2>Quản lý Nhà cung cấp</h2>
+  <a class="btn" href="/suppliers/new">+ Thêm NCC</a>
+</div>
+<table class="table">
+  <thead><tr><th>Tên</th><th>Địa chỉ</th><th>Điện thoại</th><th style="width:180px">Hành động</th></tr></thead>
+  <tbody>
+    <% suppliers.forEach(s=>{ %>
+      <tr>
+        <td><%= s.name %></td>
+        <td><%= s.address %></td>
+        <td><%= s.phone %></td>
+        <td>
+          <a class="btn" href="/suppliers/<%= s._id %>/edit">Sửa</a>
+          <form method="post" action="/suppliers/<%= s._id %>?_method=DELETE" style="display:inline">
+            <button class="btn danger" onclick="return confirm('Xoá NCC?')">Xoá</button>
+          </form>
+        </td>
+      </tr>
+    <% }) %>
+  </tbody>
+</table>
+<%- include('../partials/footer') %>

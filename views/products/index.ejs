@@ -1,0 +1,25 @@
+<%- include('../partials/header') %>
+<div class="flex-between">
+  <h2>Quản lý Sản phẩm</h2>
+  <a class="btn" href="/products/new">+ Thêm sản phẩm</a>
+</div>
+<table class="table">
+  <thead><tr><th>Tên</th><th>Giá</th><th>SL</th><th>Nhà cung cấp</th><th style="width:180px">Hành động</th></tr></thead>
+  <tbody>
+    <% products.forEach(p=>{ %>
+      <tr>
+        <td><%= p.name %></td>
+        <td><%= p.price %></td>
+        <td><%= p.quantity %></td>
+        <td><%= p.supplier?.name %></td>
+        <td>
+          <a class="btn" href="/products/<%= p._id %>/edit">Sửa</a>
+          <form method="post" action="/products/<%= p._id %>?_method=DELETE" style="display:inline">
+            <button class="btn danger" onclick="return confirm('Xoá sản phẩm?')">Xoá</button>
+          </form>
+        </td>
+      </tr>
+    <% }) %>
+  </tbody>
+</table>
+<%- include('../partials/footer') %>

@@ -1,0 +1,9 @@
+<%- include('partials/header') %>
+<h2>Đăng nhập</h2>
+<form method="post" action="/auth/login" class="form">
+  <label>Username<input name="username" required></label>
+  <label>Password<input type="password" name="password" required></label>
+  <button>Đăng nhập</button>
+</form>
+<p><a href="/auth/forgot">Quên mật khẩu?</a></p>
+<%- include('partials/footer') %>

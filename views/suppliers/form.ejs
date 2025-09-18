@@ -1,0 +1,9 @@
+<%- include('../partials/header') %>
+<h2><%= (supplier?'Sửa':'Thêm') %> nhà cung cấp</h2>
+<form method="post" action="<%= supplier ? '/suppliers/'+supplier._id+'?_method=PUT' : '/suppliers' %>" class="form">
+  <label>Tên<input name="name" value="<%= supplier?.name || '' %>" required></label>
+  <label>Địa chỉ<input name="address" value="<%= supplier?.address || '' %>"></label>
+  <label>SĐT<input name="phone" value="<%= supplier?.phone || '' %>"></label>
+  <button class="btn">Lưu</button>
+</form>
+<%- include('../partials/footer') %>
